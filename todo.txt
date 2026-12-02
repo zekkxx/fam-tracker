@@ -1,0 +1,66 @@
+Determine V1 features
+    Parent Accounts
+    Allowance Tracker
+    Allowance Adjuster
+    Allowance Log
+
+Determine Table structures
+    ParentAccount
+        parentID: UniqueIdentifier AUTO_INCREMENT Not Null
+        email: String MATCH `[/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/]`
+    FamilyGroup
+        familyID: UniqueIdentifier AUTO_INCREMENT Not Null
+        familyName: String Not Null
+        familyHead: UniqueIdentifier REFERENCES ParentAccount(parentID) Not Null
+    FamilyRoster
+        rosterID: UniqueIdentifier AUTO_INCREMENT Not Null
+        familyID: UniqueIdentifier REFERENCES FamilyGroup(familyID) Not Null
+        parentID: UniqueIdentifier REFERENCES ParentAccount(parentID) Not Null
+    ChildAccount
+        childID: UniqueIdentifier AUTO_INCREMENT Not Null
+        familyID: UniqueIdentifier REFERENCES FamilyGroup(familyID) Not Null
+        nickname: String Not Null
+        //password
+    AllowanceAccount
+        accountID: UniqueIdentifier AUTO_INCREMENT Not Null
+        childID: UniqueIdentifier REFERENCES ChildAccount(childID) Not Null
+        //quickBalance: int default 0
+            //dollars as 100s and cents in tens and ones
+    AllowanceLedger
+        ledgerID: UniqueIdentifier AUTO_INCREMENT Not Null
+        accountID: UniqueIdentifier REFERENCES AllowanceAccount(accountID) Not Null
+        transactionValue: int Not Null
+            //dollars as 100s and cents in tens and ones
+        authorization: UniqueIdentifier REFERENCES ParentAccount(parentID) Not Null
+        category: String default 'Uncategorized'
+        note: String
+        timestamp: DATETIME2 default SYSUTCDATETIME()
+
+Determine Site Tree
+    `/` Welcome
+    `/sign-in` Sign In -- using google authorization
+    `/self` Manage families/user settings
+    `/myfamily/:familyID` Review family settings
+    `/mychild/:childID` Review child settings
+
+Determine API
+    GET
+        /user
+        /family
+            /:familyID
+        /child
+            /:childID
+                /allowance
+                    /:accountID
+    POST
+        /user
+        /family
+        /child
+            /allowance
+    UPDATE
+        /family/:familyID
+        /child/:childID
+        /allowance/:accountID
+    DELETE
+        /family/:familyID
+        /child/:childID
