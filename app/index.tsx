@@ -1,13 +1,15 @@
 import { Image, StyleSheet, Text, View } from "react-native";
 
+import { Link } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import icon from '../assets/icon.png';
 
 const Home = () => {
   return (
     <View style={styles.container}>
-      <Text style={styles.card}>Hello, World!</Text>
+      <Text style={styles.card}>Family Tracker!</Text>
       <Image source={icon} style={{ resizeMode: "contain", height: "10%" }} />
+      <Link href="/parentLogin">Parent Login</Link>
       <StatusBar style="auto" />
     </View>
   );
