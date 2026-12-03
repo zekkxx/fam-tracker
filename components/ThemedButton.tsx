@@ -1,13 +1,20 @@
 import { Pressable, StyleSheet, Text } from "react-native";
 
-const ThemedButton = ({ onPress, title, style }: { onPress: () => void; title: string; style?: object }) => {
+const ThemedButton = ({ onPress, title, disabled, style }: { onPress: () => void; title: string; disabled?: boolean; style?: object }) => {
   return (
-    <Pressable
-      style={({ pressed }) => [styles.btn, pressed && styles.pressed, style]}
-      onPress={onPress}
-    >
-      <Text style={{ color: "white" }}>{title}</Text>
-    </Pressable>
+    disabled === true ?
+      <Pressable
+        style={[styles.btn, style, styles.disabled]}
+      >
+        <Text style={{ color: "white" }}>{title}</Text>
+      </Pressable>
+    :
+      <Pressable
+        style={({ pressed }) => [styles.btn, pressed && styles.pressed, style]}
+        onPress={onPress}
+      >
+        <Text style={{ color: "white" }}>{title}</Text>
+      </Pressable>
   );
 };
 
@@ -21,5 +28,8 @@ const styles = StyleSheet.create({
   },
   pressed: {
     opacity: 0.5,
+  },
+  disabled: {
+    backgroundColor: "gray",
   },
 });
