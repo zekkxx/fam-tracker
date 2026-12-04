@@ -1,4 +1,4 @@
-import { Modal, StyleSheet, Text, TextInput, View } from "react-native";
+import { Modal, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 
 import { Dropdown } from "react-native-element-dropdown";
 import ThemedButton from "../components/ThemedButton";
@@ -22,6 +22,7 @@ const ParentView = () => {
   const [newChildModalOpen, setNewChildModalOpen] = useState(false);
   const [newAllowanceModalOpen, setNewAllowanceModalOpen] = useState(false);
   const [adjustAllowanceModalMode, setAdjustAllowanceModalMode] = useState("");
+  const [showFullLog, setShowFullLog] = useState(false);
 
   const [newChildName, setNewChildName] = useState("");
   const [newAllowanceName, setNewAllowanceName] = useState("");
@@ -234,15 +235,26 @@ const ParentView = () => {
       </View>
 
       <View style={styles.logContainer}>
-        {logList.length > 0 ?
-          logList.slice(0, 5).map(({adjustment, reason, timestamp}, index) => (
-            <Text key={index}>
-              {`Adjustment: ${adjustment}, Reason: ${reason}, Timestamp: ${timestamp.toLocaleString("en-US")}`}
-            </Text>
-          ))
-          :
+        {logList.length > 0 ? (
+          <>
+            <ScrollView style={showFullLog ? styles.fullLogScroll : undefined}>
+              {(showFullLog ? logList : logList.slice(0, 5)).map(({adjustment, reason, timestamp}, index) => (
+                <Text key={index}>
+                  {`Adjustment: ${adjustment}, Reason: ${reason}, Timestamp: ${timestamp.toLocaleString("en-US")}`}
+                </Text>
+              ))}
+            </ScrollView>
+            {logList.length > 5 && (
+              <ThemedButton
+                onPress={() => setShowFullLog((prev) => !prev)}
+                title={showFullLog ? "Show Recent 5" : `View Full Log (${logList.length})`}
+                style={{ alignItems: "center", backgroundColor: "#007AFF", marginTop: 10 }}
+              />
+            )}
+          </>
+        ) : (
           <Text>No logs available</Text>
-        }
+        )}
       </View>
 
       <Modal
@@ -420,6 +432,9 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: "black",
     padding: 10,
+  },
+  fullLogScroll: {
+    maxHeight: 240,
   },
   modal: {
     flex: 1,
